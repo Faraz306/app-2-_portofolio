@@ -18,3 +18,8 @@ with col2:
     I am very proud of my Dad and Mom. and now on 2026/2/13, I will be 10 years old.
     """
     st.info(content)
+content_2 = """
+<b>Below you can find some of my apps. Feel free to contact me!</b>
+"""
+
+st.write(content_2, unsafe_allow_html=True)
