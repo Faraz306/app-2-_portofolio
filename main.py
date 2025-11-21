@@ -1,4 +1,6 @@
+import pandas
 import streamlit as st
+import pandas as pd
 
 st.set_page_config(layout="wide")
 
@@ -23,3 +25,15 @@ content_2 = """
 """
 
 st.write(content_2, unsafe_allow_html=True)
+
+col3, col4 = st.columns(2)
+
+import csv
+df = pd.read_csv("data.csv", delimiter=";")
+with col3:
+    for index, row in df.iterrows():
+        st.title(row["title"])
+
+with col4:
+    for index, rows in df[10:].iterrows():
+        st.title(rows["title"])
