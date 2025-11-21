@@ -26,14 +26,20 @@ content_2 = """
 
 st.write(content_2, unsafe_allow_html=True)
 
-col3, col4 = st.columns(2)
+col3, empty_col,col4 = st.columns([1.5, 0.5, 1.5])
 
 import csv
 df = pd.read_csv("data.csv", delimiter=";")
 with col3:
-    for index, row in df.iterrows():
+    for index, row in df[:10].iterrows():
         st.title(row["title"])
+        st.write(row["description"])
+        st.markdown(f"[Source code]({row['url']})")
+        st.image(row["image"])
 
 with col4:
-    for index, rows in df[10:].iterrows():
-        st.title(rows["title"])
+    for index, row in df[10:].iterrows():
+        st.title(row["title"])
+        st.write(row["description"])
+        st.markdown(f"[Source code]({row['url']})")
+        st.image(row["image"])
